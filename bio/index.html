@@ -44,14 +44,14 @@ h1 em { font-style: italic; color: var(--blush); }
 
 /* LINKS */
 .links { display: grid; gap: 12px; max-width: 520px; margin: auto; padding: 22px 16px 36px; }
-/* portfólio: fundo rosa claro, foto inteira encostada na borda e textos ao lado */
-.portfolio { display: grid; grid-template-columns: clamp(104px, 34vw, 160px) 1fr; overflow: hidden; border-radius: 24px; background: var(--blush); color: var(--tinta); }
+/* portfólio: mesmo fundo dos produtos, foto inteira encostada na borda e textos ao lado */
+.portfolio { display: grid; grid-template-columns: clamp(104px, 34vw, 160px) 1fr; overflow: hidden; border-radius: 24px; background: var(--claro); color: var(--tinta); }
 .portfolio > div:last-child { align-self: center; padding: 14px 16px; }
 .capas img { display: block; width: 100%; height: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
 h2, p, small { text-wrap: balance; }
 h2 { font: 700 1.75rem/1.05 var(--titulo); letter-spacing: -.02em; }
 .portfolio h2 { font-size: clamp(1.3rem, 6.4vw, 1.7rem); font-weight: 500; white-space: nowrap; color: var(--rose-escuro); }
-.portfolio p { margin: 6px 0 14px; font-size: .9375rem; line-height: 1.4; color: #6b4a45; }
+.portfolio p { margin: 6px 0 14px; font-size: .9375rem; line-height: 1.4; color: #65534f; }
 .botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; font-size: .9375rem; white-space: nowrap; border-radius: 99px; background: var(--rose); color: #fff; font-weight: 700; transition: background .2s; }
 .portfolio:hover .botao { background: var(--rose-escuro); }
 .contato { display: flex; align-items: center; border-radius: 24px; background: var(--rose-escuro); transition: background .2s; }
