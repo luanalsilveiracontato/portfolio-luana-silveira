@@ -76,13 +76,18 @@ footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(-
 
 /* COMPUTADOR: foto de um lado, links do outro */
 @media (min-width: 860px) {
-  body { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  body { display: grid; grid-template-columns: 56fr 44fr; min-height: 100vh; }
   .capa { position: sticky; top: 0; height: 100vh; }
+  /* degradê que mistura a foto com o fundo dos links */
+  .capa::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to right, rgba(150, 84, 80, 0) 48%, rgba(150, 84, 80, .12) 58%, rgba(150, 84, 80, .38) 69%, rgba(150, 84, 80, .7) 80%, rgba(150, 84, 80, .92) 91%, var(--rose) 98%); }
+  .capa img { width: 98.5%; object-position: 50% 0; }
+  .nome { right: 8%; }
   h1 { font-size: clamp(3rem, 5.4vw, 5rem); }
   .nome { padding-bottom: 40px; }
   .links { width: 100%; padding: 40px 32px; }
   h2 { font-size: 2.1rem; }
 }
+@media (min-width: 860px) and (max-width: 1080px) { .links { padding-inline: 20px; } #email { font-size: .8rem; letter-spacing: -.02em; } .contato a { gap: 10px; padding-inline: 12px; } }
 @media (max-width: 420px) { .contato a { gap: 12px; padding-inline: 12px 4px; } .contato a > svg:last-child:not(:first-child) { margin-right: 12px; } #email { font-size: clamp(.75rem, 3.5vw, .875rem); letter-spacing: -.02em; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
