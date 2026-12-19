@@ -23,6 +23,11 @@ try {
     semResposta = true;
   }
 } catch (e) { semResposta = true; }
+// Só a senha não basta: sem o código de 6 números, volta para o login. O banco faz a mesma exigência
+try {
+  const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (!data || data.currentLevel !== "aal2") { location.replace(LOGIN); return; }
+} catch (e) { location.replace(LOGIN); return; }
 sb.auth.onAuthStateChange((evento) => { if (evento === "SIGNED_OUT") location.replace(LOGIN); });
 
 /* ========== 2. FERRAMENTAS ========== */
