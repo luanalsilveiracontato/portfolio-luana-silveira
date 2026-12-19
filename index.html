@@ -105,6 +105,9 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 
 /* ========== FAIXA DO TOPO E MENU ========== */
 .faixa { background: var(--principal); color: var(--sobre-principal); text-align: center; font-size: .875rem; font-weight: 600; line-height: 1.4; padding: .55rem 1rem; }
+.faixa span { display: inline-block; }
+.faixa .urgente::before { content: "·"; margin-inline: .5rem .7rem; }
+@media (max-width: 480px) { .faixa span { display: block; } .faixa .urgente { font-weight: 500; } .faixa .urgente::before { content: none; } }
 .topo { position: sticky; top: 0; z-index: 40; background: var(--branco); transition: box-shadow .3s; }
 .topo.rolou { box-shadow: 0 8px 28px -14px rgba(92, 30, 34, .3); }
 .topo .miolo { display: flex; align-items: center; justify-content: space-between; min-height: var(--topo); }
@@ -450,6 +453,7 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 .metricas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1rem, 3vw, 2.5rem); }
 .metricas dd { font-weight: 800; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -.055em; color: var(--principal); }
 .metricas dt { margin-top: .5rem; font-weight: 600; line-height: 1.4; }
+.metricas dt small { display: block; margin-top: .3rem; font-size: .9375rem; font-weight: 500; color: var(--tinta-suave); }
 .resultados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(2.5rem, 5vw, 4rem); border-radius: var(--raio); background: var(--apoio); }
 .resultados li { padding: clamp(1.5rem, 3vw, 2.25rem); }
 .resultados li + li { border-left: 2px dashed rgba(115, 59, 56, .35); }
@@ -484,6 +488,7 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 .depoimentos figcaption span { color: var(--tinta-suave); }
 @media (max-width: 760px) {
   .metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metricas div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .resultados, .depoimentos { grid-template-columns: minmax(0, 1fr); }
   .resultados li + li { border-left: 0; border-top: 2px dashed rgba(115, 59, 56, .35); }
 }
@@ -573,7 +578,7 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<p class="faixa">Entrega em até 7 dias úteis</p>
+<p class="faixa"><span>Entrega em até 7 dias úteis</span> <span class="urgente">Entregas urgentes, se necessário</span></p>
 
 <header class="topo" id="topo">
   <div class="miolo">
@@ -863,7 +868,7 @@ const NUMEROS_CAPA = [
 const METRICAS = [
   { valor: 71, rotulo: "marcas atendidas" },
   { valor: 262, rotulo: "vídeos entregues" },
-  { valor: 7,  rotulo: "dias úteis, no máximo, para entregar" },
+  { valor: 7,  rotulo: "dias úteis, no máximo, para entregar", nota: "Faço entregas urgentes, se necessário." },
 ];
 
 // TROCAR: logos da faixa de marcas
@@ -1135,7 +1140,7 @@ const PERGUNTAS = [
   { pergunta: "Por quanto tempo posso usar o conteúdo?",
     resposta: "De forma orgânica, o uso é vitalício. Em tráfego pago, você usa por 3 meses sem custo extra. Depois desse período, caso a marca queira continuar utilizando o conteúdo em tráfego pago, existe um custo, que já fica combinado no contrato inicial." },
   { pergunta: "Qual o tempo de entrega dos vídeos?",
-    resposta: "Os vídeos são entregues em até 7 dias úteis após a chegada dos produtos até mim. Quando não há necessidade de produto, como em vídeos de aplicativo, o prazo começa a contar após a aprovação final do roteiro." },
+    resposta: "Os vídeos são entregues em até 7 dias úteis após a chegada dos produtos até mim. Quando não há necessidade de produto, como em vídeos de aplicativo, o prazo começa a contar após a aprovação final do roteiro. Se necessário, também faço entregas urgentes: é só me avisar no primeiro contato para combinarmos o prazo." },
   { pergunta: "Como solicitar um orçamento?",
     resposta: "É só entrar em contato pelo botão de WhatsApp ou e-mail disponível neste portfólio, informando um pouco sobre a sua marca e o tipo de conteúdo que busca." }
 ];
@@ -1251,7 +1256,7 @@ $$("[data-foto]").forEach((el) => {
 
 const formata = (n, v) => !n.valor ? "00"
   : (n.prefixo || "") + v.toLocaleString("pt-BR", { minimumFractionDigits: n.casas || 0, maximumFractionDigits: n.casas || 0 }) + (n.sufixo || "");
-const moldeNumero = (n) => `<div><dt>${esc(n.rotulo)}</dt><dd>${esc(formata(n, n.valor))}</dd></div>`;
+const moldeNumero = (n) => `<div><dt>${esc(n.rotulo)}${n.nota ? `<small>${esc(n.nota)}</small>` : ""}</dt><dd>${esc(formata(n, n.valor))}</dd></div>`;
 monta("#lista-capa", NUMEROS_CAPA, moldeNumero);
 monta("#lista-metricas", METRICAS, moldeNumero);
 
