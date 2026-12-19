@@ -59,6 +59,12 @@ input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(-
 .entrar .faixa-aviso { margin-top: 1rem; }
 .entrar .links { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; font-size: .8438rem; }
 .entrar input { font-size: 1rem; }
+.entrar .passos { display: grid; gap: .5rem; padding-left: 1.2rem; list-style: decimal; }
+.entrar #qr { display: block; margin: 1.1rem auto; padding: .5rem; border: 1px solid var(--linha); border-radius: 14px; background: #fff; }
+.entrar .sem-camera { font-size: .8125rem; color: var(--suave); }
+.entrar code { font: 700 .8125rem/1.5 ui-monospace, Menlo, monospace; color: var(--tinta); overflow-wrap: anywhere; user-select: all; }
+.entrar [name=numeros] { font-size: 1.25rem; font-weight: 700; letter-spacing: .25em; text-align: center; }
+.entrar #outra { justify-self: center; font-size: .8438rem; }
 
 /* ===== PAINEL ===== */
 .painel { display: grid; grid-template-columns: 228px minmax(0, 1fr); min-height: 100dvh; }
