@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luana Silveira | Links</title>
+<meta name="description" content="Luana Silveira, UGC Creator &amp; Influencer. Veja o portfólio, fale comigo e conheça meus favoritos da Gold.">
+<meta name="theme-color" content="#965450">
+<meta property="og:title" content="Luana Silveira | UGC Creator &amp; Influencer">
+<meta property="og:description" content="Veja o portfólio, fale comigo e conheça meus favoritos da Gold.">
+<link rel="preload" as="image" href="img/capa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:ital,wght@1,400&display=swap">
+<style>
+/* CORES: mude aqui e muda na página toda */
+:root {
+  --rose: #965450;
+  --rose-escuro: #733b38;
+  --blush: #f1dad5;
+  --claro: #faf7f5;
+  --tinta: #2a1d1b;
+  --titulo: "Playfair Display", Georgia, serif;
+  --corpo: "Manrope", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--rose); color: #fff; font: 500 1rem/1.5 var(--corpo); -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* CAPA */
+.capa { position: relative; height: min(66svh, 128vw); min-height: 400px; overflow: hidden; }
+.capa img { height: 100%; object-fit: cover; object-position: 50% 8%; }
+.capa::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(150, 84, 80, .72) 62%, var(--rose)); }
+.nome { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 20px 4px; text-align: center; }
+h1 { margin: 0; font: 500 clamp(2.4rem, 12vw, 3.5rem)/1.05 var(--titulo); letter-spacing: -.02em; white-space: nowrap; }
+.nome p { margin-top: 1px; font: italic 400 clamp(1.15rem, 5.3vw, 1.45rem)/1.3 "Plus Jakarta Sans", var(--corpo); color: var(--blush); }
+
+/* LINKS */
+.links { display: grid; gap: 12px; max-width: 520px; margin: auto; padding: 22px 16px 36px; }
+.portfolio { display: block; overflow: hidden; padding: 16px 16px 16px; border-radius: 28px; background: var(--claro); color: var(--tinta); text-align: center; }
+.capas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.capas img { aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; }
+h2, p, small { text-wrap: balance; }
+h2 { font: 700 1.75rem/1.05 var(--titulo); letter-spacing: -.02em; }
+.portfolio p { margin: 8px 0 18px; font-size: .9375rem; color: #65534f; }
+.botao { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 20px; border-radius: 99px; background: var(--rose); color: #fff; font-weight: 700; transition: background .2s; }
+.portfolio:hover .botao { background: var(--rose-escuro); }
+.contato { display: flex; align-items: center; border-radius: 24px; background: var(--rose-escuro); transition: background .2s; }
+.contato:hover { background: #64312f; }
+.contato a { flex: 1; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; border-radius: inherit; }
+.contato a > svg:first-child { box-sizing: content-box; padding: 11px; border-radius: 50%; background: var(--blush); color: var(--rose-escuro); }
+.contato span { flex: 1; font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; color: var(--blush); }
+.contato b { display: block; font-size: 1.0625rem; color: #fff; }
+/* FAVORITOS DA GOLD */
+.gold { margin-top: 28px; }
+.gold h2 { text-align: center; }
+.gold > p { margin: 8px 0 18px; text-align: center; color: var(--blush); }
+.produto { display: grid; grid-template-columns: 124px 1fr; align-items: stretch; margin-bottom: 12px; overflow: hidden; border-radius: 24px; background: var(--claro); color: var(--tinta); }
+.produto figure { display: grid; place-items: center; height: 100%; min-height: 148px; margin: 0; padding: 10px; background: var(--fundo); }
+.produto img { width: 104px; height: 128px; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(42, 29, 27, .22)); }
+.produto div { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 16px 14px; }
+h3 { margin: 0; font: 700 1.25rem/1.15 var(--titulo); letter-spacing: -.01em; }
+.produto p { margin: 5px 0 12px; font-size: .9375rem; line-height: 1.4; color: #65534f; }
+.produto b { display: inline-flex; white-space: nowrap; align-items: center; gap: 6px; margin-top: auto; color: var(--rose); font-size: .9375rem; }
+.produto b svg { width: 20px; height: 20px; transition: transform .2s; }
+.produto:hover b svg { transform: translateX(4px); }
+.loja { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-bottom: 14px; border: 1.5px solid var(--blush); border-radius: 99px; font-weight: 700; transition: background .2s, color .2s; }
+.loja:hover { background: var(--blush); color: var(--rose-escuro); }
+.gold small { display: block; margin-top: 4px; text-align: center; font-size: .8125rem; color: var(--blush); }
+footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(--blush); }
+
+/* COMPUTADOR: foto de um lado, links do outro */
+@media (min-width: 860px) {
+  body { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .capa { position: sticky; top: 0; height: 100vh; }
+  h1 { font-size: clamp(3rem, 5.4vw, 5rem); }
+  .nome { padding-bottom: 40px; }
+  .links { width: 100%; padding: 40px 32px; }
+  h2 { font-size: 2.1rem; }
+}
+@media (max-width: 420px) { .contato a { gap: 12px; padding-inline: 12px 4px; } .contato a > svg:last-child:not(:first-child) { margin-right: 12px; } #email { font-size: clamp(.75rem, 3.5vw, .875rem); letter-spacing: -.02em; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <img src="img/capa.jpg" alt="Luana Silveira de blazer preto, com os braços cruzados">
+  <div class="nome">
+    <h1>Luana Silveira</h1>
+    <p>UGC Creator &amp; Influencer</p>
+  </div>
+</header>
+
+<main class="links">
+
+  <!-- PORTFÓLIO: para trocar o endereço, mude o href abaixo -->
+  <a class="portfolio" href="/">
+    <div class="capas">
+      <img src="img/foto-1.jpg" alt="Luana aplicando máscara de cílios">
+      <img src="img/foto-2.jpg" alt="Luana com três produtos de beleza nas mãos">
+      <img src="img/foto-3.jpg" alt="Luana passando gloss nos lábios">
+    </div>
+    <div>
+      <h2>Meu portfólio</h2>
+      <p>71 marcas atendidas e 190 vídeos entregues</p>
+      <span class="botao">Ver portfólio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </div>
+  </a>
+
+  <!-- WHATSAPP: 55 + DDD + número. O texto depois de "text=" já vai escrito na conversa -->
+  <div class="contato">
+    <a href="https://wa.me/5531996088744?text=Oi%2C%20Luana!%20Vim%20pelo%20link%20da%20sua%20bio%20e%20quero%20conversar%20sobre%20um%20projeto.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.6a8.5 8.5 0 1 1 3.3 3.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.500 6.500l.8-1.800-2-1-1 .9a5 5 0 0 1-2.400-2.400l.9-1-1-2z"/></svg>
+      <span><b>WhatsApp</b>(31) 99608-8744</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <!-- E-MAIL: mude no href e no texto -->
+  <div class="contato">
+    <a href="mailto:luanalsilveiracontato@gmail.com?subject=Parceria%20UGC">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></svg>
+      <span><b>E-mail</b><i id="email" style="font-style:normal">luanalsilveiracontato@gmail.com</i></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+
+  <!-- FAVORITOS DA GOLD: para mudar a ordem, troque os blocos de lugar -->
+  <section class="gold">
+    <h2>Meus favoritos da Gold</h2>
+    <p>Pelos meus links você ganha 10% OFF</p>
+    <a class="produto" style="--fundo:#fbdccb" href="https://pay.goold.club/aff/MMAMZ6/VWITTRMJ">
+      <figure><img src="img/tonico.png" alt="Tônico Poderoso"></figure>
+      <div>
+        <h3>Tônico Poderoso</h3>
+        <p>Força para os fios e menos queda.</p>
+        <b>Ver com 10% OFF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>
+      </div>
+    </a>
+    <a class="produto" style="--fundo:#dbe5d3" href="https://pay.goold.club/aff/NDPFYC/VWITTRMJ">
+      <figure><img src="img/liso.png" alt="Liso Ético"></figure>
+      <div>
+        <h3>Liso Ético</h3>
+        <p>Fios alinhados e sem frizz, sem formol.</p>
+        <b>Ver com 10% OFF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>
+      </div>
+    </a>
+    <a class="produto" style="--fundo:#f9dbdb" href="https://pay.goold.club/aff/2VS4Z6/VWITTRMJ">
+      <figure><img src="img/reparei.png" alt="Mask Reparei"></figure>
+      <div>
+        <h3>Mask Reparei</h3>
+        <p>Máscara para cabelos com química.</p>
+        <b>Ver com 10% OFF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b>
+      </div>
+    </a>
+    <!-- LOJA DA GOLD: seu link de afiliada da loja -->
+    <a class="loja" href="https://pay.goold.club/aff/S3LYWN/VWITTRMJ">Loja completa com 10% OFF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <small>Contém links de afiliada</small>
+  </section>
+
+  <footer>© 2026 Luana Silveira</footer>
+</main>
+
+</body>
+</html>
