@@ -496,6 +496,20 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 .canais b { display: block; font-size: 1rem; color: var(--tinta); }
 @media (min-width: 761px) { .contato h2 { margin-top: -.14em; } }
 
+/* Formulário de pedido */
+.pedido { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; margin-top: clamp(2rem, 4vw, 3.25rem); padding: clamp(1.35rem, 3vw, 2.25rem); border-radius: var(--raio); background: var(--gelo); }
+.pedido-topo, .pedido .larga { grid-column: 1 / -1; }
+.pedido h3 { font-family: var(--titulo); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; }
+.pedido-topo p { margin-top: .4rem; color: var(--tinta-suave); }
+.pedido label span { display: block; margin-bottom: .35rem; font-size: .9375rem; font-weight: 700; }
+.pedido input, .pedido textarea { width: 100%; min-height: 50px; padding: .7rem 1rem; border: 1.5px solid var(--gelo-escuro); border-radius: 16px; background: var(--branco); font-size: 1rem; }
+.pedido textarea { resize: vertical; }
+.pedido input:focus, .pedido textarea:focus { outline: none; border-color: var(--principal); box-shadow: 0 0 0 3px var(--principal-claro); }
+.pedido .isca { position: absolute; left: -9999px; }
+.pedido .botao { justify-self: start; }
+.pedido-aviso { padding: .75rem 1rem; border-radius: 14px; background: var(--apoio); font-weight: 600; }
+@media (max-width: 600px) { .pedido { grid-template-columns: minmax(0, 1fr); } .pedido .botao { justify-self: stretch; } }
+
 /* ========== 8. RODAPÉ ========== */
 .rodape { background: var(--gelo); }
 .rodape .miolo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem; font-size: .9688rem; }
@@ -866,6 +880,20 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
         </ul>
       </div>
     </div>
+    <!-- FORMULÁRIO: cada envio chega na aba Marcas do painel, como Lead. Só aparece com o banco ligado -->
+    <div class="miolo" id="pedido" hidden>
+      <form class="pedido" novalidate>
+        <div class="pedido-topo"><h3>Prefere que eu te <em>chame</em>?</h3><p>Deixe o contato da sua marca e eu te respondo.</p></div>
+        <label><span>Nome da marca</span><input name="nome" maxlength="120" autocomplete="organization" required></label>
+        <label><span>E-mail</span><input name="email" type="email" maxlength="160" autocomplete="email" required></label>
+        <label><span>WhatsApp com DDD (opcional)</span><input name="telefone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label><span>Instagram da marca (opcional)</span><input name="instagram" maxlength="60" autocomplete="off"></label>
+        <label class="larga"><span>O que a sua marca precisa?</span><textarea name="obs" maxlength="1500" rows="4"></textarea></label>
+        <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+        <p class="pedido-aviso larga" role="status" hidden></p>
+        <button class="botao" type="submit">Enviar pedido</button>
+      </form>
+    </div>
   </section>
 </main>
 
@@ -927,6 +955,8 @@ h3 { font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 
 
 <!-- Imagens guardadas dentro da própria página (não dependem do Canva). Não precisa mexer aqui. -->
+<script src="js/banco.js"></script>
+<script src="js/videos.js"></script>
 <script>
 /* =====================================================================
    EDITE AQUI: TODOS OS DADOS DO SITE
@@ -946,10 +976,7 @@ const CONTATO = {
   whatsapp: "31996088744"             // só números, com DDD
 };
 
-// As fotos, capas, logos e vídeos estão sendo lidos do seu site atual no Canva.
-// Enquanto aquele site estiver no ar, tudo aparece aqui. Se ele sair do ar, as imagens e os vídeos somem.
-// Para trocar uma mídia, substitua SITE + "..." pelo novo endereço, por exemplo: "img/foto.jpg"
-const SITE = "https://luanasilveiraugc.my.canva.site/_assets/";
+// O endereço das mídias (SITE), os nichos e a lista de vídeos ficam no arquivo js/videos.js
 
 // TROCAR: imagem = caminho da foto, descricao = texto alternativo da foto
 const FOTOS = {
@@ -1022,163 +1049,6 @@ const DESTAQUES = [
     capa: SITE + "video/7edf8189d7a592cafbe7a2589f1c2aaa.jpg",
     numero: "74.249", rotulo: "visualizações orgânicas",
     titulo: "Shein: online x vida real", contexto: "A expectativa do site comparada com o look no corpo, sem perder o apelo estético.", tom: 3 }
-];
-
-// Os botões de filtro nascem desta lista, nesta ordem
-const NICHOS = ["Fitness", "Beleza", "Tech & Apps", "TikTok Shop", "Moda", "Perfumaria"];
-
-// Seus trabalhos. O nicho precisa estar escrito igual à lista acima.
-// grupo = subdivisão dentro do nicho (deixe "" se não tiver). As subdivisões aparecem na ordem em que estão aqui.
-// titulo = formato do conteúdo, link = endereço do vídeo.
-// capa = imagem vertical. Se for um .mp4, a página usa um quadro do começo do vídeo como capa.
-// Cada trabalho ocupa três linhas, de { até }. Copie o bloco para adicionar, apague para remover.
-const TRABALHOS = [
-  // ===== FITNESS =====
-  { nicho: "Fitness", grupo: "Suplementação: loja online", marca: "E1 Suplementos", titulo: "Autoridade e venda", tom: 1,
-    capa: SITE + "video/ce7223f259d6abc3a4af35e91fa2c184.jpg",
-    link: SITE + "video/b49dc98cad64c26b1f9ea493d8ead42a.mp4" },
-  { nicho: "Fitness", grupo: "Suplementação: loja online", marca: "E1 Suplementos", titulo: "Autoridade e venda", tom: 2,
-    capa: SITE + "video/41ec4be80daa37e06806cbcf5cd7c127.jpg",
-    link: SITE + "video/109833a2b5e8790453ff3a86d64e8211.mp4" },
-  { nicho: "Fitness", grupo: "Suplementação: loja online", marca: "E1 Suplementos", titulo: "Autoridade e venda", tom: 3,
-    capa: SITE + "video/f608f7be20318843064e8897fc87e2fd.jpg",
-    link: SITE + "video/dfc9945b6a0d15fc21ca9b753838052d.mp4" },
-  { nicho: "Fitness", grupo: "Suplementação: loja online", marca: "E1 Suplementos", titulo: "Autoridade e venda", tom: 4,
-    capa: SITE + "video/f3cb88808fe358f7731fce5d790cd6a9.jpg",
-    link: SITE + "video/1ecbc1cb8262e77a6a8790c88723700b.mp4" },
-  { nicho: "Fitness", grupo: "Lifestyle fitness", marca: "Glowis", titulo: "Storytelling", tom: 5,
-    capa: SITE + "video/fcd32babee250c3f306b773d0399ef46.jpg",
-    link: SITE + "video/bef919a516c0a5fc0d5b5164f0ef5536.mp4" },
-  { nicho: "Fitness", grupo: "Lifestyle fitness", marca: "Authentic Nutri", titulo: "Review", tom: 1,
-    capa: SITE + "video/eadc1126d07b2fa57df9315b9879e2cd.jpg",
-    link: SITE + "video/a4397ebb49583b457ec3ac669c609638.mp4" },
-  { nicho: "Fitness", grupo: "Lifestyle fitness", marca: "Sou Coluna", titulo: "Experiência", tom: 2,
-    capa: SITE + "video/fbe4b9f1d34432b67adec218f801d809.jpg",
-    link: SITE + "video/a32d581cff3bf70d2b5d65b4af52fa0d.mp4" },
-  { nicho: "Fitness", grupo: "Lifestyle fitness", marca: "Nutra Prime", titulo: "Storytelling", tom: 3,
-    capa: SITE + "video/1d0030cce3f2f61ac15f0f5a08842651.jpg",
-    link: SITE + "video/612c9032674d90ec8de2b6ac690aef1e.mp4" },
-
-  // ===== BELEZA =====
-  { nicho: "Beleza", grupo: "Haircare: cuidado com o cabelo", marca: "Gold Spell", titulo: "Review", tom: 4,
-    capa: SITE + "video/9b45a89f408722d05023d72283a31708.jpg",
-    link: SITE + "video/c0c6dbeb85cee18178e0b07b635f6d50.mp4" },
-  { nicho: "Beleza", grupo: "Haircare: cuidado com o cabelo", marca: "Aneethun", titulo: "Problema x solução", tom: 5,
-    capa: SITE + "video/333cdca8e5629a0961c3bdcbe17627c5.jpg",
-    link: SITE + "video/61dba879ce9829be7a67d8114f754d7a.mp4" },
-  { nicho: "Beleza", grupo: "Haircare: cuidado com o cabelo", marca: "Eico Cosméticos", titulo: "Storytelling", tom: 1,
-    capa: SITE + "video/60211066a7f995a32e163c3f81485d9a.jpg",
-    link: SITE + "video/71a11766b633fbe5653ce96a3a83141a.mp4" },
-  { nicho: "Beleza", grupo: "Haircare: cuidado com o cabelo", marca: "Gold Spell", titulo: "Review", tom: 2,
-    capa: SITE + "video/02293280fcdc90df19dd022fec4ab010.jpg",
-    link: SITE + "video/a3800140e1c6102d00fec2cd2918b530.mp4" },
-  { nicho: "Beleza", grupo: "Make e skincare", marca: "DermoClub", titulo: "Storytelling", tom: 3,
-    capa: SITE + "video/92ff9b884d3bec527ccb4494afa8ad2b.jpg",
-    link: SITE + "video/af187173175ea133ff862ae8237bd89b.mp4" },
-  { nicho: "Beleza", grupo: "Make e skincare", marca: "Rainha Nativa", titulo: "Review", tom: 4,
-    capa: SITE + "video/ed296ba50bd6dac4744a0a616eaeebab.jpg",
-    link: SITE + "video/a25a347112b492d064b567e11b18b0ba.mp4" },
-  { nicho: "Beleza", grupo: "Make e skincare", marca: "Rosa Selvagem", titulo: "Storytelling", tom: 5,
-    capa: SITE + "video/09951ea9da8e7fce01a03e7de886be9c.jpg",
-    link: SITE + "video/f48484ecef4bea23366e6764bd32fd1d.mp4" },
-  { nicho: "Beleza", grupo: "Make e skincare", marca: "MaxFem", titulo: "Storytelling", tom: 1,
-    capa: SITE + "video/6d301398913743d47ecaf025ca597827.jpg",
-    link: SITE + "video/8717fbbcbb44b28c50294775ea0b1e6f.mp4" },
-
-  // ===== TECH & APPS =====
-  { nicho: "Tech & Apps", grupo: "Curso online", marca: "Academia Freya", titulo: "Review", tom: 2,
-    capa: SITE + "video/710351886426a807f4d8a59edb2d944b.jpg",
-    link: SITE + "video/99f8e19d8f7de4c7c19b36c970268703.mp4" },
-  { nicho: "Tech & Apps", grupo: "Curso online", marca: "Empresa Blindada", titulo: "Storytelling", tom: 3,
-    capa: SITE + "video/e1b85257c798d02c921928451d6e9300.jpg",
-    link: SITE + "video/d499f21366fbfb1ca59dcf90509da45c.mp4" },
-  { nicho: "Tech & Apps", grupo: "Produtos físicos", marca: "Shopee", titulo: "Review", tom: 4,
-    capa: SITE + "video/02ccc80acc8b009f41f20a20ec1f2c1f.jpg",
-    link: SITE + "video/17ace70c18bc3b0b9e96e93e260a0c21.mp4" },
-  { nicho: "Tech & Apps", grupo: "Produtos físicos", marca: "Xiaomi", titulo: "Review", tom: 5,
-    capa: SITE + "video/aea4554ad92644135e73536be3dc491b.jpg",
-    link: SITE + "video/1df81b6819817614511c56cf03a1bed8.mp4" },
-  { nicho: "Tech & Apps", grupo: "Serviços online", marca: "Appmax", titulo: "Problema x solução", tom: 1,
-    capa: SITE + "video/6cc6de539394726256b9d4279c07c24e.jpg",
-    link: SITE + "video/d22711d49615e86087e96c8e97b7b578.mp4" },
-  { nicho: "Tech & Apps", grupo: "Serviços online", marca: "Pitt Company", titulo: "Problema x solução", tom: 2,
-    capa: SITE + "video/472ced255ebab0d7c20486e5224e5b0c.jpg",
-    link: SITE + "video/2b8ba42c2b2f169a4cf13704bded9b17.mp4" },
-  { nicho: "Tech & Apps", grupo: "Serviços online", marca: "Appmax", titulo: "Problema x solução", tom: 3,
-    capa: SITE + "video/b263fee4ffa05f1ba0bdca85b6e98944.jpg",
-    link: SITE + "video/5fc1d404e9e451d4acf897c0597c0ffa.mp4" },
-  { nicho: "Tech & Apps", grupo: "Serviços online", marca: "Pitt Company", titulo: "Storytelling", tom: 4,
-    capa: SITE + "video/955beabe1fd0745b77fa370219d92a15.jpg",
-    link: SITE + "video/68fa97295726aad1e9af71056bb8fea9.mp4" },
-  { nicho: "Tech & Apps", grupo: "Sites e aplicativos", marca: "Mundo Leilão", titulo: "Storytelling", tom: 5,
-    capa: SITE + "video/9228548d85bfeb94635dfb8e98e6ecb1.jpg",
-    link: SITE + "video/b341f617fe7c92412f56fecea890d9b7.mp4" },
-  { nicho: "Tech & Apps", grupo: "Sites e aplicativos", marca: "Forgex", titulo: "Review", tom: 1,
-    capa: SITE + "video/39ef190533124a6bb076da4f02445a91.jpg",
-    link: SITE + "video/9794498a581ba6084733e9d404ff7b2f.mp4" },
-  { nicho: "Tech & Apps", grupo: "Sites e aplicativos", marca: "App de namoro cristão", titulo: "Problema x solução", tom: 2,
-    capa: SITE + "video/feecc71b676cb1e31c1fa8eb0a4df108.jpg",
-    link: SITE + "video/28a7bc71baf393160f5b0a51f6219028.mp4" },
-  { nicho: "Tech & Apps", grupo: "Sites e aplicativos", marca: "Lala Move", titulo: "Problema x solução", tom: 3,
-    capa: SITE + "video/f581bf30b854fff8f23316d1a4dde5c4.jpg",
-    link: SITE + "video/413ee63f011313ee353d9f3aa8c088a8.mp4" },
-
-  // ===== TIKTOK SHOP =====
-  { nicho: "TikTok Shop", grupo: "", marca: "Balance", titulo: "Storytelling", tom: 4,
-    capa: "img/capa-tiktok-shop.jpg",
-    link: SITE + "video/f238ca8b136dec5824385ab82d9f32fd.mp4" },
-  { nicho: "TikTok Shop", grupo: "", marca: "DiSantinni", titulo: "Review", tom: 5,
-    capa: SITE + "video/ee300b78253ef927b35fa158c294939d.jpg",
-    link: SITE + "video/617bea006e85e52259c06193f269c10a.mp4" },
-  { nicho: "TikTok Shop", grupo: "", marca: "Revlon", titulo: "Review", tom: 1,
-    capa: SITE + "video/ded941b7b7c2baa1c840e9dc975eb7cf.jpg",
-    link: SITE + "video/7308f867eaca6b6a9d32c0001ca1c810.mp4" },
-  { nicho: "TikTok Shop", grupo: "", marca: "Fusion-Loo", titulo: "Storytelling", tom: 2,
-    capa: SITE + "video/79f33fc9e37bb513d57bb3bf8109f203.jpg",
-    link: SITE + "video/06b471776833d60c07e9750501a1b009.mp4" },
-
-  // ===== MODA =====
-  { nicho: "Moda", grupo: "Looks", marca: "VB Camisetas", titulo: "Descoberta", tom: 3,
-    capa: SITE + "video/18a3265cb5fd576beec1e37fec755641.jpg",
-    link: SITE + "video/478b0c57be512b4a825be15e30072f31.mp4" },
-  { nicho: "Moda", grupo: "Looks", marca: "Trinys", titulo: "Arrume-se comigo", tom: 4,
-    capa: SITE + "video/e6acd2d9f7e1f83d2bfcc91148195bb0.jpg",
-    link: SITE + "video/145d02625e272f5aae7d32a056ba5f28.mp4" },
-  { nicho: "Moda", grupo: "Looks", marca: "Shein", titulo: "Online x vida real", tom: 5,
-    capa: SITE + "video/7edf8189d7a592cafbe7a2589f1c2aaa.jpg",
-    link: SITE + "video/27d85327236b9b331459f18e84be0d33.mp4" },
-  { nicho: "Moda", grupo: "Looks", marca: "Pijamor", titulo: "Comparativo", tom: 2,
-    capa: "img/moda-pijamor-comparativo.jpg",
-    link: "video/moda-pijamor-comparativo.mp4" },
-  { nicho: "Moda", grupo: "Looks", marca: "Pijamor", titulo: "Storytelling", tom: 1,
-    capa: SITE + "video/e6f898c873bcdf0bbc2587c6849c39ea.jpg",
-    link: SITE + "video/74b337798feb8ef38c184616242a686d.mp4" },
-  { nicho: "Moda", grupo: "Acessórios e calçados", marca: "Kayro", titulo: "Dia das Mães", tom: 2,
-    capa: SITE + "video/dcdf5541d346a27fea3c535563e608bb.jpg",
-    link: SITE + "video/92cac24bb2ae18319f1597ca802f1ff2.mp4" },
-  { nicho: "Moda", grupo: "Acessórios e calçados", marca: "Mimeria", titulo: "Storytelling", tom: 3,
-    capa: SITE + "video/3cf8008561688ab263afe135c859192e.jpg",
-    link: SITE + "video/82a978edae98e6127c05abaea360a11a.mp4" },
-  { nicho: "Moda", grupo: "Acessórios e calçados", marca: "DiSantinni", titulo: "Descoberta", tom: 4,
-    capa: SITE + "video/16631d9fdb25c957a11f9858481822d9.jpg",
-    link: SITE + "video/c71567add6c0a068c6e77ba498da245d.mp4" },
-  { nicho: "Moda", grupo: "Acessórios e calçados", marca: "Esfera", titulo: "Review", tom: 5,
-    capa: SITE + "video/2437206ea53ff696d08237107dadce30.jpg",
-    link: SITE + "video/049fd8c9ec888d169f03c25a66c217d4.mp4" },
-
-  // ===== PERFUMARIA =====
-  { nicho: "Perfumaria", grupo: "", marca: "Santorini Parfums", titulo: "Problema x solução", tom: 1,
-    capa: SITE + "video/5d4a9cc0d6e64cbff6e83975a1c8c591.jpg",
-    link: SITE + "video/1f673bd5ba912f9c614d472bfe757b3b.mp4" },
-  { nicho: "Perfumaria", grupo: "", marca: "Perfumistta", titulo: "Review", tom: 2,
-    capa: SITE + "video/5ca22e83e61ee4a234729d602476666b.jpg",
-    link: SITE + "video/d436abf882186484b06dc1f41dbd1204.mp4" },
-  { nicho: "Perfumaria", grupo: "", marca: "Santorini Parfums", titulo: "Problema x solução", tom: 3,
-    capa: SITE + "video/9b7f08e0c7b761d23f151191b4568cb4.jpg",
-    link: SITE + "video/7622bf45ff51f3999bd24ec6e51b01a1.mp4" },
-  { nicho: "Perfumaria", grupo: "", marca: "Malika", titulo: "Review", tom: 4,
-    capa: SITE + "video/dedd2b79e7922b5be1f797c97ecd4d78.jpg",
-    link: SITE + "video/f9d1689bd81b400b5e0c48f8df2ca7da.mp4" }
 ];
 
 // Quantos trabalhos de cada nicho aparecem no filtro "Todos"
@@ -1398,8 +1268,8 @@ monta("#lista-destaques", DESTAQUES, (d, i) => `
   </li>`);
 
 function moldeTrabalho(t, i) {
-  const capa = midia({ imagem: t.capa, descricao: "", legenda: "capa 9:16", tom: t.tom, formato: "r916",
-    extra: t.link ? PLAY : "" });
+  const capa = midia({ imagem: t.capa, descricao: "", legenda: t.destaque || "vídeo", tom: t.tom, formato: "r916",
+    extra: (t.link ? PLAY : "") + (t.destaque && t.capa ? `<span class="legenda">${esc(t.destaque)}</span>` : "") });
   return `
   <li class="produto surge" ${espera(i % 4)}>
     ${t.link ? `<a class="assistir" href="${esc(t.link)}" target="_blank" rel="noopener" aria-label="Assistir${t.link.includes("instagram.com") ? " no Instagram" : ""}: ${esc(t.marca)}, ${esc(t.titulo)}">${capa}</a>` : capa}
@@ -1410,8 +1280,11 @@ function moldeTrabalho(t, i) {
     </div>
   </li>`;
 }
-monta("#lista-trabalhos", NICHOS, (nicho) => {
-  const trabalhos = TRABALHOS.filter((t) => t.nicho === nicho);
+let nichosNoSite = [];
+function montaTrabalhos(lista) {
+  nichosNoSite = [...new Set([...NICHOS, ...lista.map((t) => t.nicho)])].filter((n) => n && lista.some((t) => t.nicho === n));
+  monta("#lista-trabalhos", nichosNoSite, (nicho) => {
+  const trabalhos = lista.filter((t) => t.nicho === nicho);
   const grupos = [...new Set(trabalhos.map((t) => t.grupo))];
   return `
   <section class="nicho" data-nicho="${esc(nicho)}" aria-label="${esc(nicho)}">
@@ -1428,7 +1301,9 @@ monta("#lista-trabalhos", NICHOS, (nicho) => {
     </div>`;
     }).join("")}</div>
   </section>`;
-});
+  });
+}
+montaTrabalhos(TRABALHOS);
 
 monta("#lista-galeria", GALERIA, (f, i) => `
   <li class="surge${f.grande ? " grande" : ""}" ${espera(i % 4)}>${f.grande ? BRILHO : ""}
@@ -1559,7 +1434,8 @@ $$(".audio").forEach((caixa) => {
 
 /* Filtro por nicho */
 const filtros = $("#lista-filtros");
-filtros.innerHTML = ["Todos", ...NICHOS].map((n, i) => `<button type="button" data-filtro="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
+const montaFiltros = () => { filtros.innerHTML = ["Todos", ...nichosNoSite].map((n, i) => `<button type="button" data-filtro="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join(""); };
+montaFiltros();
 // Em "Todos" aparece uma amostra de cada nicho. Ao escolher um nicho, aparece tudo, com as subdivisões
 function filtra(escolhido) {
   const todos = escolhido === "Todos";
@@ -1637,13 +1513,15 @@ function conta(el, n) {
     if (p < 1) requestAnimationFrame(passo);
   })(inicio);
 }
+let aoEntrar = (el) => el.classList.add("visivel");
 if (semMovimento || !("IntersectionObserver" in window)) {
-  $$(".surge").forEach((el) => el.classList.add("visivel"));
+  $$(".surge").forEach(aoEntrar);
 } else {
   const entrada = new IntersectionObserver((itens) => itens.forEach((item) => {
     if (item.isIntersecting) { item.target.classList.add("visivel"); entrada.unobserve(item.target); }
   }), { rootMargin: "0px 0px -6% 0px" });
-  $$(".surge").forEach((el) => entrada.observe(el));
+  aoEntrar = (el) => entrada.observe(el);
+  $$(".surge").forEach(aoEntrar);
 
   const contador = new IntersectionObserver((itens) => itens.forEach((item) => {
     if (!item.isIntersecting) return;
@@ -1758,6 +1636,75 @@ printAberto.addEventListener("close", () => { $("img", printAberto).removeAttrib
 $(".fechar", printAberto).addEventListener("click", () => printAberto.close());
 printAberto.addEventListener("pointerdown", (e) => { if (e.target === printAberto) printAberto.close(); });
 
+/* =====================================================================
+   LIGAÇÃO COM O PAINEL
+   Se o banco estiver desligado ou fora do ar, o site continua igual.
+   ===================================================================== */
+const bancoLigado = Boolean(window.BANCO && BANCO.pronto);
+function pedeAoBanco(caminho, linha) {
+  const cabecalho = { apikey: BANCO.chave };
+  // As chaves antigas (anon) também vão no Authorization. As novas (publishable), não.
+  if (!/^sb_/.test(BANCO.chave)) cabecalho.Authorization = "Bearer " + BANCO.chave;
+  const pedido = { headers: cabecalho };
+  if (linha) Object.assign(pedido, { method: "POST", body: JSON.stringify(linha), keepalive: true, headers: { ...cabecalho, "Content-Type": "application/json", Prefer: "return=minimal" } });
+  return fetch(BANCO.url.replace(/\/+$/, "") + "/rest/v1/" + caminho, pedido).then((r) => { if (!r.ok) throw new Error("banco " + r.status); return r; });
+}
+
+/* Vídeos: o que está no painel com o olhinho aberto substitui a lista reserva */
+async function trazVideosDoPainel() {
+  const seguro = (u) => /^https?:\/\//i.test(u || "") || /^[\w-]+\/[\w./-]+$/.test(u || "") ? u : "";
+  const linhas = await (await pedeAoBanco("videos?select=titulo,link,nicho,formato,marca,destaque,capa,grupo&visivel=is.true&order=ordem,id")).json();
+  if (!linhas.length) return;
+  const lista = linhas.map((v, i) => ({ nicho: v.nicho || "Outros", grupo: v.grupo || "", marca: v.marca || v.titulo, titulo: v.formato || (v.marca ? v.titulo : ""), destaque: v.destaque || "", tom: i % 5 + 1, capa: seguro(v.capa), link: seguro(v.link) }));
+  const chave = (l) => JSON.stringify(l.map((t) => [t.nicho, t.grupo, t.marca, t.titulo, t.destaque || "", t.capa, t.link]));
+  if (chave(lista) === chave(TRABALHOS)) return;
+  const atual = $('button[aria-pressed="true"]', filtros).dataset.filtro;
+  montaTrabalhos(lista); montaFiltros(); filtra(nichosNoSite.includes(atual) ? atual : "Todos");
+  $$("#lista-trabalhos .surge").forEach(aoEntrar);
+}
+
+/* Visita: grava só a página e de onde a pessoa veio, uma vez por visita. Não usa cookie nem identifica ninguém */
+function registraVisita() {
+  const local = /^(localhost|127\.0\.0\.1)$/;
+  if (local.test(location.hostname) && !local.test(new URL(BANCO.url).hostname)) return;
+  try { if (sessionStorage.getItem("visita")) return; sessionStorage.setItem("visita", "1"); } catch (e) { /* navegador sem memória: conta assim mesmo */ }
+  const nomes = [[/instagram/i, "Instagram"], [/google/i, "Google"], [/whatsapp|wa\.me/i, "WhatsApp"], [/tiktok/i, "TikTok"], [/facebook|fb\./i, "Facebook"], [/youtu/i, "YouTube"], [/linkedin|lnkd/i, "LinkedIn"], [/pinterest|pin\.it/i, "Pinterest"], [/bing\./i, "Bing"]];
+  const apelido = (t) => (nomes.find((n) => n[0].test(t)) || [])[1];
+  const marcado = new URLSearchParams(location.search).get("utm_source");
+  let veio = "";
+  try { veio = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) { /* sem origem */ }
+  const daqui = veio === location.hostname.replace(/^www\./, "");
+  const origem = marcado ? apelido(marcado) || marcado
+    : daqui ? (/\/bio\b/.test(document.referrer) ? "Link da bio" : "Direto")
+    : veio ? apelido(veio) || veio
+    : /Instagram/.test(navigator.userAgent) ? "Instagram" : "Direto";
+  pedeAoBanco("visitas", { pagina: location.pathname.slice(0, 200), origem: origem.slice(0, 100) }).catch(() => {});
+}
+
+/* Formulário: entra na aba Marcas do painel como Lead */
+function ligaFormulario() {
+  const form = $(".pedido"), aviso = $(".pedido-aviso"), botao = $("button", form);
+  const diz = (texto) => { aviso.textContent = texto; aviso.hidden = false; };
+  $("#pedido").hidden = false;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
+    if (!v.nome) { diz("Escreva o nome da marca."); form.nome.focus(); return; }
+    if (!v.email || !form.email.checkValidity()) { diz("Confira o e-mail, para eu conseguir te responder."); form.email.focus(); return; }
+    botao.disabled = true;
+    try {
+      // "site" é um campo invisível: só robô preenche, e aí nada é gravado
+      if (!v.site) await pedeAoBanco("marcas", { nome: v.nome, email: v.email, telefone: v.telefone, instagram: v.instagram, obs: v.obs, situacao: "Lead" });
+      form.reset(); diz("Recebi o seu pedido! Vou te responder pelo contato que você deixou.");
+    } catch (erro) { diz("Não consegui enviar agora. Me chame pelo WhatsApp ou pelo e-mail aqui em cima."); }
+    botao.disabled = false;
+  });
+}
+if (bancoLigado) {
+  trazVideosDoPainel().catch(() => {});
+  ligaFormulario();
+  registraVisita();
+}
 </script>
 </body>
 </html>
