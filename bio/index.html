@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="img/capa-3.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,500;0,700;1,700&family=Plus+Jakarta+Sans:ital,wght@1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:ital,wght@1,400&display=swap">
 <style>
 /* CORES: mude aqui e muda na página toda */
 :root {
@@ -35,10 +35,12 @@ svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; s
 /* CAPA */
 .capa { position: relative; height: min(66svh, 128vw); min-height: 400px; overflow: hidden; }
 .capa img { height: 100%; object-fit: cover; object-position: 50% 0; }
-.capa::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(150, 84, 80, .6) 60%, var(--rose)); }
+.capa::after { content: ""; position: absolute; inset: 50% 0 -2px; background: linear-gradient(transparent, rgba(150, 84, 80, .6) 60%, var(--rose) 98%); }
 .nome { position: absolute; z-index: 1; inset: auto 0 0; padding: 0 20px 4px; text-align: center; }
 h1 { margin: 0; font: 500 clamp(2.4rem, 12vw, 3.5rem)/1.05 var(--titulo); letter-spacing: -.02em; white-space: nowrap; }
-.nome p { margin-top: 1px; font: italic 400 clamp(1.15rem, 5.3vw, 1.45rem)/1.3 "Plus Jakarta Sans", var(--corpo); color: var(--blush); }
+h1 em { font-style: italic; color: var(--blush); }
+.nome p { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; font: 600 .85rem/1.3 var(--corpo); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: var(--blush); }
+.nome p::before, .nome p::after { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .7; }
 
 /* LINKS */
 .links { display: grid; gap: 12px; max-width: 520px; margin: auto; padding: 22px 16px 36px; }
@@ -75,6 +77,23 @@ h3 { margin: 0; font: 700 1.25rem/1.15 var(--titulo); letter-spacing: -.01em; }
 footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(--blush); }
 
 /* COMPUTADOR: foto de um lado, links do outro */
+/* só no celular: foto mais baixa e nome menor, para mostrar que tem mais embaixo */
+@media (max-width: 859px) {
+  .capa { height: min(56svh, 106vw); min-height: 340px; }
+  .capa img { transform: scale(1.1); transform-origin: 49% 0; -webkit-mask-image: linear-gradient(#000 72%, transparent 90%); mask-image: linear-gradient(#000 72%, transparent 90%); }
+  .nome { padding-bottom: 6px; }
+  .nome h1 { font-size: clamp(2.2rem, 11vw, 4rem); }
+  .nome p { font-size: clamp(.66rem, 2.9vw, .85rem); }
+  .links { padding-top: 14px; gap: 10px; }
+  /* portfólio: só a primeira foto, inteira, com os textos ao lado */
+  .portfolio { display: grid; grid-template-columns: clamp(100px, 32vw, 150px) 1fr; align-items: center; column-gap: 16px; padding: 12px; border-radius: 24px; text-align: left; }
+  .capas { display: block; margin: 0; }
+  .capas img { display: block; width: 100%; }
+  .capas img + img { display: none; }
+  .portfolio h2 { font-size: clamp(1.3rem, 6.4vw, 1.7rem); white-space: nowrap; }
+  .portfolio p { margin: 6px 0 14px; font-size: .9375rem; line-height: 1.4; }
+  .botao { min-height: 46px; padding: 0 10px; gap: 8px; white-space: nowrap; }
+}
 @media (min-width: 860px) {
   body { display: grid; grid-template-columns: 56fr 44fr; min-height: 100vh; }
   .capa { position: sticky; top: 0; height: 100vh; }
@@ -97,7 +116,7 @@ footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(-
 <header class="capa">
   <img src="img/capa-3.jpg" alt="Luana Silveira de blazer preto, com os braços cruzados">
   <div class="nome">
-    <h1>Luana Silveira</h1>
+    <h1>Luana <em>Silveira</em></h1>
     <p>UGC Creator &amp; Influencer</p>
   </div>
 </header>
