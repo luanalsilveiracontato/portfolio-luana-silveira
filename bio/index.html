@@ -11,7 +11,7 @@
 <link rel="preload" as="image" href="img/capa-3.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:ital,wght@1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap">
 <style>
 /* CORES: mude aqui e muda na página toda */
 :root {
@@ -44,13 +44,15 @@ h1 em { font-style: italic; color: var(--blush); }
 
 /* LINKS */
 .links { display: grid; gap: 12px; max-width: 520px; margin: auto; padding: 22px 16px 36px; }
-.portfolio { display: block; overflow: hidden; padding: 16px 16px 16px; border-radius: 28px; background: var(--claro); color: var(--tinta); text-align: center; }
-.capas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-.capas img { aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; }
+/* portfólio: fundo rosa claro, foto inteira encostada na borda e textos ao lado */
+.portfolio { display: grid; grid-template-columns: clamp(104px, 34vw, 160px) 1fr; overflow: hidden; border-radius: 24px; background: var(--blush); color: var(--tinta); }
+.portfolio > div:last-child { align-self: center; padding: 14px 16px; }
+.capas img { display: block; width: 100%; height: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
 h2, p, small { text-wrap: balance; }
 h2 { font: 700 1.75rem/1.05 var(--titulo); letter-spacing: -.02em; }
-.portfolio p { margin: 8px 0 18px; font-size: .9375rem; color: #65534f; }
-.botao { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 20px; border-radius: 99px; background: var(--rose); color: #fff; font-weight: 700; transition: background .2s; }
+.portfolio h2 { font-size: clamp(1.3rem, 6.4vw, 1.7rem); font-weight: 500; white-space: nowrap; color: var(--rose-escuro); }
+.portfolio p { margin: 6px 0 14px; font-size: .9375rem; line-height: 1.4; color: #6b4a45; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; font-size: .9375rem; white-space: nowrap; border-radius: 99px; background: var(--rose); color: #fff; font-weight: 700; transition: background .2s; }
 .portfolio:hover .botao { background: var(--rose-escuro); }
 .contato { display: flex; align-items: center; border-radius: 24px; background: var(--rose-escuro); transition: background .2s; }
 .contato:hover { background: #64312f; }
@@ -85,14 +87,6 @@ footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(-
   .nome h1 { font-size: clamp(2.2rem, 11vw, 4rem); }
   .nome p { font-size: clamp(.66rem, 2.9vw, .85rem); }
   .links { padding-top: 14px; gap: 10px; }
-  /* portfólio: só a primeira foto, inteira, com os textos ao lado */
-  .portfolio { display: grid; grid-template-columns: clamp(100px, 32vw, 150px) 1fr; align-items: center; column-gap: 16px; padding: 12px; border-radius: 24px; text-align: left; }
-  .capas { display: block; margin: 0; }
-  .capas img { display: block; width: 100%; }
-  .capas img + img { display: none; }
-  .portfolio h2 { font-size: clamp(1.3rem, 6.4vw, 1.7rem); white-space: nowrap; }
-  .portfolio p { margin: 6px 0 14px; font-size: .9375rem; line-height: 1.4; }
-  .botao { min-height: 46px; padding: 0 10px; gap: 8px; white-space: nowrap; }
 }
 @media (min-width: 860px) {
   body { display: grid; grid-template-columns: 56fr 44fr; min-height: 100vh; }
@@ -105,8 +99,10 @@ footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(-
   .nome { padding-bottom: min(40px, 3.4vh); }
   .links { width: 100%; padding: 40px 32px; }
   h2 { font-size: 2.1rem; }
+  .portfolio h2 { font-size: 1.9rem; }
+  .portfolio > div:last-child { padding: 20px 24px; }
 }
-@media (min-width: 860px) and (max-width: 1080px) { .links { padding-inline: 20px; } #email { font-size: .8rem; letter-spacing: -.02em; } .contato a { gap: 10px; padding-inline: 12px; } }
+@media (min-width: 860px) and (max-width: 1080px) { .links { padding-inline: 20px; } .portfolio { grid-template-columns: 124px 1fr; } .portfolio h2 { font-size: 1.5rem; } .portfolio > div:last-child { padding: 14px 16px; } #email { font-size: .8rem; letter-spacing: -.02em; } .contato a { gap: 10px; padding-inline: 12px; } }
 @media (max-width: 420px) { .contato a { gap: 12px; padding-inline: 12px 4px; } .contato a > svg:last-child:not(:first-child) { margin-right: 12px; } #email { font-size: clamp(.75rem, 3.5vw, .875rem); letter-spacing: -.02em; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -127,8 +123,6 @@ footer { margin-top: 16px; text-align: center; font-size: .8125rem; color: var(-
   <a class="portfolio" href="/">
     <div class="capas">
       <img src="img/foto-1.jpg" alt="Luana aplicando máscara de cílios">
-      <img src="img/foto-2.jpg" alt="Luana com três produtos de beleza nas mãos">
-      <img src="img/foto-3-original.jpg" alt="Luana passando gloss nos lábios">
     </div>
     <div>
       <h2>Meu portfólio</h2>
